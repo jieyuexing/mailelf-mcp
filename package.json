@@ -1,0 +1,38 @@
+{
+  "name": "mailelf-mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Safe, non-destructive IMAP MCP server for T3 Code, Claude Code & Codex",
+  "type": "module",
+  "bin": {
+    "mailelf-mcp": "./dist/mcp.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm run check-types && pnpm run test && node scripts/check-dist.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@napi-rs/keyring": "^2.1.2",
+    "imapflow": "^2.11.0",
+    "mailparser": "^3.14.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "hoodiecrow-imap": "^3.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
